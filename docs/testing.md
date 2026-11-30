@@ -1,5 +1,7 @@
 # Validation record
 
+Latest review: [Phone proportions and complete interaction QA, 30 November 2026](qa-2026-11-30.md). The record below describes the original 20 November build.
+
 Date: 2026-11-20. Tests performed against the Part 3 static application, served locally on port 8080.
 
 ## Automated results

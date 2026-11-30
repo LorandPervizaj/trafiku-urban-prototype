@@ -1,9 +1,15 @@
 async (page)=>{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  await page.setViewportSize({width:390,height:844});
+  await page.setViewportSize({width:1366,height:768});
   const response=await page.goto("https://lorandpervizaj.github.io/trafiku-urban-prototype/");
   if(response.status()!==200)throw Error("Live page unavailable");
   await page.locator(".bus-marker").first().waitFor();
+  await page.locator("#app-preview").waitFor();
+  const frame=await page.locator("#app").boundingBox();
+  if(Math.abs(frame.width/frame.height-390/844)>.001)throw Error("Live desktop preview lost the phone ratio");
+  await page.screenshot({path:"output/playwright/nov30-live-desktop.png"});
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:"output/playwright/nov30-live-phone.png"});
   const snapshot=await page.evaluate(async()=>{const{state}=await import("./assets/js/state.js");return {lines:state.lines.length,stops:state.stops.length,buses:state.buses.length};});
   if(snapshot.lines<9||snapshot.stops<90||snapshot.buses<40)throw Error("Map data incomplete");
   await page.locator("#settings").click();
@@ -16,6 +22,12 @@ async (page)=>{
   await page.locator('[data-line="1>4"]').waitFor({timeout:10000});
   await page.getByRole("link",{name:"Ticket",exact:true}).click();
   if(!(await page.locator("#page").innerText()).includes("Valid until midnight"))throw Error("Daily ticket text missing");
+  const popupPromise=page.waitForEvent("popup");
+  await page.getByRole("link",{name:"Open Kuleta Digjitale"}).click();
+  const wallet=await popupPromise;await wallet.waitForLoadState("domcontentloaded");
+  const walletURL=wallet.url();
+  if(!walletURL.startsWith("https://kd.pbc.group/"))throw Error("Wallet handoff failed");
+  await wallet.close();
   if(errors.length)throw Error(errors.join("; "));
-  return {status:response.status(),snapshot,transferSearch:true,settings:true,errors};
+  return {status:response.status(),snapshot,desktopRatio:frame.width/frame.height,transferSearch:true,settings:true,walletURL,errors};
 }
