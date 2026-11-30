@@ -18,4 +18,4 @@ async (page)=>{
   if(!(await page.locator("#page").innerText()).includes("Valid until midnight"))throw Error("Daily ticket text missing");
   if(errors.length)throw Error(errors.join("; "));
   return {status:response.status(),snapshot,transferSearch:true,settings:true,errors};
-};
+}

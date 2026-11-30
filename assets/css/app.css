@@ -1277,3 +1277,41 @@ button.network-line:active{transform:scale(.98);}
 /* An OSM road drawn near a stop is a proximity hint, not verified service. */
 .station-nearby{background:var(--paper);border-color:var(--line);opacity:.9;}
 .station-nearby .station-service-details small{line-height:1.35;}
+
+/* Desktop demos keep the reference phone ratio, including on short laptops.
+   Scaling the entire canvas avoids squeezing a phone layout into a wide box. */
+#app-preview {
+  width: calc(390px * var(--preview-scale, 1));
+  height: calc(844px * var(--preview-scale, 1));
+  margin: 24px auto;
+}
+body[data-preview-mode="phone"] #app {
+  width: 390px;
+  max-width: none;
+  height: 844px;
+  min-height: 0;
+  margin: 0;
+  transform: scale(var(--preview-scale, 1));
+  transform-origin: top left;
+}
+body[data-preview-mode="fullscreen"] {
+  background: var(--fog);
+}
+body[data-preview-mode="fullscreen"] #app-preview {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+}
+body[data-preview-mode="fullscreen"] #app {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  transform: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (min-width: 1050px) {
+  #app-preview { margin-left: calc(50% - 65px); }
+}

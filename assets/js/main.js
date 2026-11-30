@@ -1,3 +1,4 @@
+import "./preview-layout.js";
 import { state, persist, reset, applyTheme, esc } from "./state.js";
 import { storageAvailable } from "./storage.js";
 import { icon } from "./icons.js";
@@ -563,6 +564,10 @@ async function start() {
     if (!storageAvailable)
       toast("Local storage unavailable. Preferences last for this visit.");
   } catch (error) {
+    // The neutral map router hides unselected sheets, so keep startup failures
+    // in the map warning as well as the sheet instead of losing the message.
+    $("#map-warning").hidden = false;
+    $("#map-warning").textContent = "Route data could not load. Reload to retry; ticket information is still available.";
     $("#stop-sheet").hidden=false;
     $("#sheet-content").innerHTML =
       "<h2>Route data could not load</h2><p>Serve this app over HTTP, then reload. Ticket information remains available.</p>";

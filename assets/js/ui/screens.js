@@ -68,7 +68,7 @@ function savedCard(s, i) {
     origin: s.from,
     reverse: findRoutes(s.from, s.to).find((r) => r.id === s.line)?.reverse,
   });
-  return `<button class="card dark-card saved-card" data-saved="${i}"><span class="eyebrow">FREQUENT JOURNEY</span><strong>${esc(s.from)} → ${esc(s.to)}</strong><p>Saved journey</p><div class="row"><small>Line ${esc(s.line).replace(">", " + ")} · ${d.label}</small><b>${d.time}</b></div></button>`;
+  return `<button class="card dark-card saved-card" data-saved="${i}"><span class="eyebrow">FREQUENT JOURNEY</span><strong>${esc(s.from)} → ${esc(s.to)}</strong><p>Saved journey</p><div class="row"><small><span>${s.line.includes(">") ? "Lines" : "Line"} ${esc(s.line.replaceAll(">", " + "))}</span> · ${d.label}</small><b>${d.time}</b></div></button>`;
 }
 export function saved() {
   return `${header("Saved journeys", "Your usual routes, one tap away.", true)}${state.prefs.saved.length ? state.prefs.saved.map((s, i) => `<div class="saved-row" style="align-items:start"><div style="flex:1;min-width:0">${savedCard(s, i)}</div><button class="remove-button" data-delete="${i}" aria-label="Delete saved journey ${i + 1}">${icon("trash")}</button></div>`).join("") : '<div class="card empty"><h3>Your next routine starts here.</h3><p>Save a journey from Departure details.</p></div>'}<div class="section-title"><h2>Saved stops</h2></div>${

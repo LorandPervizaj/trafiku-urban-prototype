@@ -1,5 +1,6 @@
 // English / Albanian UI labels. Stop and place names are kept exactly as mapped.
 const sq = {
+  "Route data could not load. Reload to retry; ticket information is still available.": "Të dhënat e linjave nuk u ngarkuan. Ringarkoni faqen; informacioni për biletat mbetet i disponueshëm.",
   "MAPPED BUS STOP": "STACION NË HARTË",
   "This stop is mapped in OpenStreetMap, but its bus lines are not verified.": "Ky stacion është në OpenStreetMap, por linjat që e shërbejnë nuk janë verifikuar.",
   "Search a journey": "Kërko udhëtim",

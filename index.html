@@ -18,7 +18,7 @@
     <script defer src="assets/vendor/leaflet.js"></script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
-  <body>
+  <body data-preview-mode="phone">
     <aside class="desktop-brand">
       <a class="wordmark" href="#map" aria-label="TRIP — Map home">
         <svg class="brand-route-mark" viewBox="0 0 56 56" role="img" aria-label="TRIP route mark">
@@ -33,6 +33,7 @@
       <p class="desktop-tagline">A simpler way to<br />move through the city.</p>
       <small>RIT KOSOVO · UX PROJECT<br/>Lorand Pervizaj · Donat Bojaj</small>
     </aside>
+    <div id="app-preview">
     <main id="app">
       <section id="map-screen" aria-label="Prishtina bus map">
         <div id="map"></div>
@@ -85,5 +86,6 @@
         Offline · Local routes remain available. Map tiles need internet.
       </div>
     </main>
+    </div>
   </body>
 </html>

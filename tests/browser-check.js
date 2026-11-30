@@ -47,4 +47,4 @@ async (page) => {
   check((await page.getByRole("link",{name:"Open Kuleta Digjitale"}).getAttribute("href"))==="https://kd.pbc.group/index","Wallet handoff");
   check(errors.length===0,"No browser errors: "+errors.join("; "));
   return {results,data};
-};
+}
